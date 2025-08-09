@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মাইন্ড করুন - এডমিন প্যানেল</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8e44ad;
+            --secondary: #9b59b6;
+            --light: #f5eef8;
+            --dark: #2c3e50;
+            --danger: #e74c3c;
+            --success: #27ae60;
+            --cloud: #ecf0f1;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        
+        body {
+            background: #f9f9f9;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--light);
+            animation: fadeIn 1s ease;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .logo i {
+            margin-right: 1rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+        
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-weight: 600;
+            padding-left: 1rem;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .feedback-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feedback-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            animation: slideUp 0.8s ease;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .feedback-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .feedback-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 1.2rem;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .feedback-user {
+            flex: 1;
+        }
+        
+        .feedback-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--dark);
+        }
+        
+        .feedback-email {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .feedback-time {
+            font-size: 0.8rem;
+            color: #999;
+            text-align: right;
+            min-width: 120px;
+        }
+        
+        .feedback-content {
+            margin-bottom: 1.5rem;
+            padding: 1.2rem;
+            background: var(--cloud);
+            border-radius: 10px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        
+        .response-section {
+            margin-top: 1.5rem;
+        }
+        
+        .response-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        
+        .response-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            resize: vertical;
+            min-height: 100px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .response-textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(142, 68, 173, 0.3);
+        }
+        
+        .admin-response {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            background: #e8f4fc;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .admin-response-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2980b9;
+        }
+        
+        .no-feedback {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            grid-column: 1 / -1;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        
+        .no-feedback i {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            opacity: 0.6;
+        }
+        
+        .login-container {
+            max-width: 500px;
+            margin: 5rem auto;
+            padding: 3rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+        
+        .login-logo {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            animation: bounce 1.5s infinite alternate;
+        }
+        
+        .login-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .login-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .login-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .login-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(142, 68, 173, 0.3);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .timestamp {
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 0.5rem;
+            text-align: right;
+        }
+        
+        /* অ্যানিমেশন */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+        
+        /* রেস্পন্সিভ ডিজাইন */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .user-info {
+                margin-top: 1.5rem;
+                width: 100%;
+            }
+            
+            .feedback-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-container {
+                padding: 2rem 1.5rem;
+                margin: 2rem auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="admin-content" class="hidden">
+        <div class="container">
+            <header>
+                <div class="logo">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>মাইন্ড করুন এডমিন</span>
+                </div>
+                <div class="user-info">
+                    <img id="admin-avatar" class="user-avatar" src="" alt="এডমিন">
+                    <span id="admin-name"></span>
+                    <button id="logout" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> লগআউট
+                    </button>
+                </div>
+            </header>
+            
+            <h1>ব্যবহারকারীদের মতামত</h1>
+            
+            <div id="feedback-list" class="feedback-list">
+                <div class="no-feedback">
+                    <i class="fas fa-comment-slash"></i>
+                    <p>কোন মতামত পাওয়া যায়নি</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="login-container" class="login-container">
+        <div class="login-logo">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+        <h2 class="login-title">মাইন্ড করুন এডমিন</h2>
+        <p class="login-subtitle">এডমিন প্যানেল অ্যাক্সেস করতে গুগল অ্যাকাউন্ট দিয়ে লগইন করুন</p>
+        <button id="admin-login" class="btn login-btn">
+            <i class="fab fa-google"></i> গুগল দিয়ে লগইন
+        </button>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Firebase ইম্পোর্ট
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-auth.js";
+        import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore.js";
+        
+        // Firebase কনফিগারেশন
+        const firebaseConfig = {
+            apiKey: "AIzaSyBUyLf2fdsRFi0wfP_mzVLi0X_UZLaK8tA",
+            authDomain: "cholo-deki-lets-see.firebaseapp.com",
+            projectId: "cholo-deki-lets-see",
+            storageBucket: "cholo-deki-lets-see.appspot.com",
+            messagingSenderId: "289037265463",
+            appId: "1:289037265463:web:4680f0bf83bafd9ef52db2"
+        };
+        
+        // Firebase ইনিশিয়ালাইজ
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+        
+        // DOM এলিমেন্ট
+        const adminLoginBtn = document.getElementById('admin-login');
+        const loginContainer = document.getElementById('login-container');
+        const adminContent = document.getElementById('admin-content');
+        const logoutBtn = document.getElementById('logout');
+        const adminName = document.getElementById('admin-name');
+        const adminAvatar = document.getElementById('admin-avatar');
+        const feedbackList = document.getElementById('feedback-list');
+        
+        // তারিখ ফরম্যাট
+        function formatDate(timestamp) {
+            if (!timestamp) return '';
+            const date = timestamp.toDate();
+            return date.toLocaleString('bn-BD');
+        }
+        
+        // ফিডব্যাক রেন্ডার
+        function renderFeedback(feedbacks) {
+            if (feedbacks.length === 0) {
+                feedbackList.innerHTML = `
+                    <div class="no-feedback">
+                        <i class="fas fa-comment-slash"></i>
+                        <p>কোন মতামত পাওয়া যায়নি</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            feedbackList.innerHTML = '';
+            
+            feedbacks.forEach(feedback => {
+                const feedbackItem = document.createElement('div');
+                feedbackItem.className = 'feedback-card';
+                feedbackItem.innerHTML = `
+                    <div class="feedback-header">
+                        <img src="${feedback.userPhoto || 'https://i.ibb.co/4Y8xYZy/default-avatar.png'}" alt="ব্যবহারকারী" class="feedback-avatar">
+                        <div class="feedback-user">
+                            <div class="feedback-name">${feedback.userName || 'অজানা ব্যবহারকারী'}</div>
+                            <div class="feedback-email">${feedback.userEmail || 'ইমেইল নেই'}</div>
+                        </div>
+                        <div class="feedback-time">${formatDate(feedback.createdAt)}</div>
+                    </div>
+                    <div class="feedback-content">
+                        ${feedback.comment}
+                    </div>
+                    ${feedback.adminResponse ? `
+                        <div class="admin-response">
+                            <div class="admin-response-header">
+                                <span><i class="fas fa-reply"></i> আপনার উত্তর</span>
+                                <span class="timestamp">${formatDate(feedback.respondedAt)}</span>
+                            </div>
+                            <p>${feedback.adminResponse}</p>
+                        </div>
+                    ` : `
+                        <div class="response-section">
+                            <label class="response-label"><i class="fas fa-edit"></i> উত্তর দিন:</label>
+                            <textarea class="response-textarea" data-id="${feedback.id}" placeholder="ব্যবহারকারীকে উত্তর লিখুন..."></textarea>
+                            <button class="btn btn-primary submit-response" data-id="${feedback.id}">
+                                <i class="fas fa-paper-plane"></i> উত্তর পাঠান
+                            </button>
+                        </div>
+                    `}
+                `;
+                
+                feedbackList.appendChild(feedbackItem);
+            });
+            
+            // উত্তর বাটনে ইভেন্ট লিসেনার
+            document.querySelectorAll('.submit-response').forEach(button => {
+                button.addEventListener('click', async (e) => {
+                    const feedbackId = e.target.getAttribute('data-id');
+                    const textarea = document.querySelector(`.response-textarea[data-id="${feedbackId}"]`);
+                    const response = textarea.value.trim();
+                    
+                    if (!response) {
+                        alert('দয়া করে উত্তর লিখুন।');
+                        return;
+                    }
+                    
+                    try {
+                        await updateDoc(doc(db, "comments", feedbackId), {
+                            adminResponse: response,
+                            respondedAt: serverTimestamp()
+                        });
+                        
+                        // ফিডব্যাক লিস্ট রিফ্রেশ
+                        loadFeedback();
+                    } catch (error) {
+                        console.error('উত্তর জমা দিতে ত্রুটি:', error);
+                        alert('উত্তর জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+                    }
+                });
+            });
+        }
+        
+        // ফিডব্যাক লোড
+        function loadFeedback() {
+            const q = query(collection(db, "comments"), orderBy("createdAt", "desc"));
+            
+            onSnapshot(q, (querySnapshot) => {
+                const feedbacks = [];
+                querySnapshot.forEach((doc) => {
+                    feedbacks.push({
+                        id: doc.id,
+                        ...doc.data()
+                    });
+                });
+                renderFeedback(feedbacks);
+            });
+        }
+        
+        // এডমিন লগইন
+        adminLoginBtn.addEventListener('click', async () => {
+            try {
+                const result = await signInWithPopup(auth, provider);
+                const user = result.user;
+                
+                // শুধুমাত্র আপনার ইমেইল অ্যাক্সেস পাবে
+                if (user.email === "smartwork19999@gmail.com") {
+                    adminName.textContent = user.displayName || "এডমিন";
+                    adminAvatar.src = user.photoURL || 'https://i.ibb.co/4Y8xYZy/default-avatar.png';
+                    loginContainer.classList.add('hidden');
+                    adminContent.classList.remove('hidden');
+                    
+                    // ফিডব্যাক লোড
+                    loadFeedback();
+                } else {
+                    await signOut(auth);
+                    alert('আপনার এই প্যানেল অ্যাক্সেস করার অনুমতি নেই।');
+                }
+            } catch (error) {
+                console.error('লগইন ত্রুটি:', error);
+                alert('লগইন ব্যর্থ হয়েছে। আবার চেষ্টা করুন।');
+            }
+        });
+        
+        // লগআউট
+        logoutBtn.addEventListener('click', async () => {
+            try {
+                await signOut(auth);
+            } catch (error) {
+                console.error('লগআউট ত্রুটি:', error);
+            }
+        });
+        
+        // অথেন্টিকেশন স্টেট ট্র্যাক
+        auth.onAuthStateChanged((user) => {
+            if (user && user.email === "smartwork19999@gmail.com") {
+                adminName.textContent = user.displayName || "এডমিন";
+                adminAvatar.src = user.photoURL || 'https://i.ibb.co/4Y8xYZy/default-avatar.png';
+                loginContainer.classList.add('hidden');
+                adminContent.classList.remove('hidden');
+                loadFeedback();
+            } else {
+                loginContainer.classList.remove('hidden');
+                adminContent.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
